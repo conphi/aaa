@@ -3,6 +3,12 @@ sudo sed -i 's/^.*PasswordAuthentication.*/PasswordAuthentication yes/g' /etc/ss
 sudo systemctl restart ssh
 sudo passwd
 
+### Permission denied (publickey)###
+# local exec
+cat ~/.ssh/id_ed25519.pub 2>/dev/null || cat ~/.ssh/id_rsa.pub
+# lightsail exec
+echo "粘贴你刚才复制的整行公钥" > /root/.ssh/authorized_keys
+# ssh root@1.2.3.4  done!
 
 ### fuck ubuntu 24.04 server
 
